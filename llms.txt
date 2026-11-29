@@ -1,0 +1,13 @@
+# DualGen AI
+> Free viral hook and AI prompt generator for creators and marketers. Generates a hook plus a copy-paste AI prompt. Runs in the browser, no account needed.
+
+## Pages
+- [Hook and prompt generator](https://dualgenai.com/): main tool
+- [TikTok hook generator](https://dualgenai.com/tiktok-hook-generator.html)
+- [YouTube hook generator](https://dualgenai.com/youtube-hook-generator.html)
+- [Instagram Reel hooks](https://dualgenai.com/instagram-reel-hooks.html)
+- [Facebook Reels hooks](https://dualgenai.com/facebook-reels-hooks.html)
+- [Pinterest video pin hooks](https://dualgenai.com/pinterest-video-pin-hooks.html)
+- [Faceless YouTube channel hooks](https://dualgenai.com/faceless-youtube-channel-hooks.html)
+- [ChatGPT prompt generator](https://dualgenai.com/chatgpt-prompt-generator.html)
+- [Sponsor DualGen](https://dualgenai.com/sponsor.html)
