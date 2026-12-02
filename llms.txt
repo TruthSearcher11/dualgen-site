@@ -15,4 +15,7 @@
 - [X hook generator](https://dualgenai.com/x-hook-generator.html)
 - [Cold email prompt generator](https://dualgenai.com/cold-email-prompt-generator.html)
 - [AI hook generator](https://dualgenai.com/ai-hook-generator.html)
+- [Blog prompt generator](https://dualgenai.com/blog-prompt-generator.html)
+- [Podcast prompt generator](https://dualgenai.com/podcast-prompt-generator.html)
+- [Email subject line generator](https://dualgenai.com/email-subject-line-generator.html)
 - [Sponsor DualGen](https://dualgenai.com/sponsor.html)

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blog Prompt Generator — SEO blog prompts that rank</title>
+  <meta name="description" content="Free blog prompt generator. Enter a topic and get SEO blog prompts that match search intent — structured outlines with one clear takeaway per section, ready to paste into ChatGPT or Grok.">
+  <link rel="canonical" href="https://dualgenai.com/blog-prompt-generator.html">
+  <meta name="robots" content="index,follow">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="DualGen AI">
+  <meta property="og:title" content="Blog Prompt Generator — SEO blog prompts that rank">
+  <meta property="og:description" content="Free blog prompt generator. Enter a topic and get SEO blog prompts that match search intent — structured outlines with one clear takeaway per section, ready to paste into ChatGPT or Grok.">
+  <meta property="og:url" content="https://dualgenai.com/blog-prompt-generator.html">
+  <meta property="og:image" content="https://dualgenai.com/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Blog Prompt Generator — SEO blog prompts that rank">
+  <meta name="twitter:description" content="Free blog prompt generator. Enter a topic and get SEO blog prompts that match search intent — structured outlines with one clear takeaway per section, ready to paste into ChatGPT or Grok.">
+  <meta name="twitter:image" content="https://dualgenai.com/assets/og-image.png">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+  
+</head>
+<body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="index.html">
+          <img class="mark" src="assets/logo.svg" alt="" width="32" height="32">
+          DualGen
+        </a>
+        <nav class="nav" aria-label="Primary">
+          <a href="index.html#generator">Generator</a>
+          <a href="index.html#how-it-works">How it works</a>
+          <a href="sponsor.html">Sponsor</a>
+        </nav>
+        <a class="btn header-cta" href="index.html#signup">Get 100 hooks</a>
+      </div>
+    </header>
+
+  <main id="main">
+    <header class="page-hero">
+      <div class="wrap">
+        <p class="eyebrow"><span class="dots" aria-hidden="true"><span class="dot dot-teal"></span><span class="dot dot-copper"></span></span> Free dual generator</p>
+        <h1>Blog prompt generator</h1>
+        <p>Get a blog hook that matches what people actually search for, and the prompt to paste into ChatGPT or Grok so the post follows that hook — structured, with one clear takeaway per section. Built from proven hook formulas. Runs in your browser.</p>
+      </div>
+    </header>
+    <section id="generator" class="generator" data-default-platform="linkedin" data-default-goal="">
+      <div class="wrap">
+        
+        <form id="gen-form" class="gen-card" novalidate>
+          <div class="gen-fields">
+            <div class="field field-topic">
+              <label for="topic">Topic or niche <span class="fineprint" style="text-transform:none;letter-spacing:0;">(required)</span></label>
+              <input id="topic" name="topic" type="text" required placeholder="e.g. meal prep for beginners, CRM software for small teams, strength training after 40" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="audience">Audience</label>
+              <input id="audience" name="audience" type="text" placeholder="e.g. new freelancers, busy parents, indie sellers" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="platform">Platform</label>
+              <select id="platform" name="platform">
+                <option value="tiktok">TikTok</option>
+                <option value="reels">Instagram Reels</option>
+                <option value="youtube">YouTube</option>
+                <option value="x">X</option>
+                <option value="linkedin" selected>LinkedIn</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="tone">Tone</label>
+              <select id="tone" name="tone">
+                <option value="direct" selected>Direct</option>
+                <option value="casual">Casual</option>
+                <option value="witty">Witty</option>
+                <option value="bold">Bold</option>
+                <option value="professional">Professional</option>
+                <option value="warm">Warm</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="goal">Goal</label>
+              <select id="goal" name="goal">
+                <option value="" selected>Any</option>
+                <option value="educate">Educate</option>
+                <option value="sell">Sell</option>
+                <option value="story">Story</option>
+                <option value="controversy">Controversy</option>
+                <option value="list">List</option>
+                <option value="before-after">Before / after</option>
+              </select>
+            </div>
+            <div class="gen-actions">
+              <button class="btn" type="submit">Generate 3 pairs</button>
+              <button class="btn btn-secondary js-regen" type="button" hidden>Regenerate</button>
+            </div>
+          </div>
+          <p class="js-gen-error" hidden></p>
+          <p class="tool-note">Built from proven hook formulas, then filled with your topic, audience, platform, and tone. DualGen runs in your browser — no account, no API key. It is not a live AI model.</p>
+        </form>
+        <div id="gen-results" hidden></div>
+        <div class="pack-offer js-pack-offer" id="signup">
+          <p class="eyebrow"><span class="dots" aria-hidden="true"><span class="dot dot-teal"></span><span class="dot dot-copper"></span></span> Free pack</p>
+          <h2>Get 100 bonus hooks + the weekly prompt &amp; hook pack</h2>
+          <p>Free. One weekly email with fresh prompt and hook ideas, plus a 100-hook PDF on the thank-you page. The generator stays free either way. <span class="fineprint">You've generated <span class="js-pack-count">0</span> so far — the tool never locks.</span></p>
+          <form id="signup-blog-prompt-generator" class="signup js-signup" action="https://assets.mailerlite.com/jsonp/2811041/forms/204630322453678049/subscribe" method="post">
+            <input type="hidden" name="ml-submit" value="1">
+            <input type="hidden" name="anticsrf" value="true">
+            <label class="sr-only" for="email-blog-prompt-generator">Email address</label>
+            <input id="email-blog-prompt-generator" name="fields[email]" type="email" autocomplete="email" required placeholder="you@company.com">
+            <button class="btn" type="submit">Send me the pack</button>
+          </form>
+          <p class="fineprint">Unsubscribe anytime. No spam.</p>
+          <p class="form-note" role="status"></p>
+        </div>
+      </div>
+    </section>
+    <section>
+      <div class="wrap prose-page">
+        
+        <h2>What makes a blog prompt rank</h2>
+        <p>A blog post ranks when it answers the question behind the search, not just the words in it. That means matching search intent — is the reader comparing options, learning a skill, or fixing a problem? — then structuring the post around it: a hook that names the problem in the reader's own words, sections that each deliver one clear takeaway, and an ending that tells them what to do next. DualGen writes that hook first, then builds a prompt that tells a model to keep the hook verbatim and outline the post around it, so the draft has a spine before a single paragraph exists.</p>
+        <p>This page is for creators, marketers, and owners who write blog posts to be found on Google and read by real people, and are tired of prompts that return a wall of generic filler. It is a blog prompt generator and a hook generator in one step — the “dual” in DualGen.</p>
+        <h2>How to use the pairs</h2>
+        <p>Pick the hook that sounds like the search your reader actually typed. Paste the matching prompt into ChatGPT or Grok, generate a draft, then check every section against one test: does it leave the reader with one thing they can do or decide? Cut any section that fails that test. The prompt already asks for a structured outline, so you should be editing, not inventing the structure.</p>
+        <p>If a pair is useful, copy the share link. Anyone who opens it will see the same topic, platform, and that hook + prompt combination.</p>
+        <div class="faq">
+          <h2>Questions</h2>
+          <details open><summary>Is this an AI model?</summary><p>No. It is built from proven hook formulas and prompt frameworks, filled with your topic, audience, tone, and goal. A later, true model-powered version would need a server and an API key. This version is free and works offline after the page loads.</p></details>
+          <details><summary>How long should the blog post be?</summary><p>Long enough to answer the search fully and no longer. The prompts ask for a structured post with one takeaway per section — usually 800–1,500 words for a how-to or comparison. If a section has nothing new to say, cut it; padding is what makes readers bounce.</p></details>
+          <details><summary>Do I have to sign up to generate hooks?</summary><p>No. After a few generations we offer a 100-hook PDF and a weekly prompt and hook pack. The generator does not lock.</p></details>
+        </div>
+    
+      </div>
+    </section>
+  </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <p>&copy; 2026 DualGen AI. A free prompt and hook generator.</p>
+        <nav aria-label="Footer">
+          <a href="sponsor.html">Sponsor</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="index.html#signup">Get the pack</a>
+        </nav>
+        <nav class="seo-links" aria-label="Generators">
+          <a href="tiktok-hook-generator.html">TikTok hook generator</a>
+          <a href="youtube-hook-generator.html">YouTube hook generator</a>
+          <a href="instagram-reel-hooks.html">Instagram Reel hooks</a>
+          <a href="chatgpt-prompt-generator.html">ChatGPT prompt generator</a>
+          <a href="facebook-reels-hooks.html">Facebook Reels hook generator</a>
+          <a href="pinterest-video-pin-hooks.html">Pinterest video pin hook generator</a>
+          <a href="faceless-youtube-channel-hooks.html">Hooks for faceless YouTube channels</a>
+          <a href="linkedin-hook-generator.html">LinkedIn hook generator</a>
+          <a href="x-hook-generator.html">X hook generator</a>
+          <a href="cold-email-prompt-generator.html">Cold email prompt generator</a>
+          <a href="ai-hook-generator.html">AI hook generator</a>
+          <a href="blog-prompt-generator.html">Blog prompt generator</a>
+          <a href="podcast-prompt-generator.html">Podcast prompt generator</a>
+          <a href="email-subject-line-generator.html">Email subject line generator</a>
+        </nav>
+      </div>
+    </footer>
+
+  <script src="js/dualgen.js" defer></script>
+</body>
+</html>
