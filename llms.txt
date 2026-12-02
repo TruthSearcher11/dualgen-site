@@ -11,4 +11,8 @@
 - [Pinterest video pin hooks](https://dualgenai.com/pinterest-video-pin-hooks.html)
 - [Faceless YouTube channel hooks](https://dualgenai.com/faceless-youtube-channel-hooks.html)
 - [ChatGPT prompt generator](https://dualgenai.com/chatgpt-prompt-generator.html)
+- [LinkedIn hook generator](https://dualgenai.com/linkedin-hook-generator.html)
+- [X hook generator](https://dualgenai.com/x-hook-generator.html)
+- [Cold email prompt generator](https://dualgenai.com/cold-email-prompt-generator.html)
+- [AI hook generator](https://dualgenai.com/ai-hook-generator.html)
 - [Sponsor DualGen](https://dualgenai.com/sponsor.html)
