@@ -25,13 +25,22 @@
     <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "name": "DualGen",
-    "url": "https://dualgenai.com/",
-    "applicationCategory": "BusinessApplication",
-    "operatingSystem": "Any",
-    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-    "description": "A free dual generator that creates an AI prompt and a scroll-stopping hook at the same time, for TikTok, Reels, YouTube, X, and LinkedIn. Built from proven hook formulas and runs in your browser."
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "name": "DualGen",
+        "url": "https://dualgenai.com/"
+      },
+      {
+        "@type": "WebApplication",
+        "name": "DualGen",
+        "url": "https://dualgenai.com/",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Any",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "description": "A free dual generator that creates an AI prompt and a scroll-stopping hook at the same time, for TikTok, Reels, YouTube, X, and LinkedIn. Built from proven hook formulas and runs in your browser."
+      }
+    ]
   }
   </script>
 </head>
@@ -44,7 +53,8 @@
           DualGen
         </a>
         <nav class="nav" aria-label="Primary">
-          <a href="index.html#generator">Generator</a>
+          <a href="generator/">Generator</a>
+          <a href="index.html#prompts">Prompts</a>
           <a href="index.html#how-it-works">How it works</a>
           <a href="sponsor.html">Sponsor</a>
         </nav>
@@ -85,7 +95,7 @@
           <h2>Generate a pair</h2>
           <p>Three prompt + hook pairs each time. Copy or share any of them. Regenerate as often as you want — the tool is not paywalled.</p>
         </div>
-        
+
         <form id="gen-form" class="gen-card" novalidate>
           <div class="gen-fields">
             <div class="field field-topic">
@@ -155,6 +165,123 @@
       </div>
     </section>
 
+    <section id="prompts">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Copy a proven prompt</h2>
+          <p>Twelve ready-to-paste prompts and hooks, sorted by the job they do. Swap in your topic and audience, copy, and paste into ChatGPT, Grok, or similar.</p>
+        </div>
+        <div class="filters" role="group" aria-label="Filter prompts by category">
+          <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="filter-btn" data-filter="video" aria-pressed="false">Short-Form Video Hooks</button>
+          <button type="button" class="filter-btn" data-filter="linkedin" aria-pressed="false">B2B/LinkedIn</button>
+          <button type="button" class="filter-btn" data-filter="seo" aria-pressed="false">SEO &amp; AIEO</button>
+          <button type="button" class="filter-btn" data-filter="outreach" aria-pressed="false">Cold Outreach</button>
+        </div>
+        <div class="prompt-grid" id="prompt-grid">
+          <article class="prompt-card" data-cat="video">
+            <span class="kicker">Short-Form Video Hooks</span>
+            <h3>The 3-second pattern interrupt</h3>
+            <pre class="prompt-text" data-role="lib-prompt">Write a 25-second TikTok script about [topic] for [audience].
+Open with a pattern interrupt: a surprising claim, a mistake, or a number — no greeting, no "in this video".
+Then: one idea, one concrete example, one line telling viewers what to do next.
+Tone: direct. Add 4 short on-screen text lines. End with a comment prompt.</pre>
+            <button type="button" class="btn-ghost js-lib-copy">Copy prompt</button>
+          </article>
+          <article class="prompt-card" data-cat="video">
+            <span class="kicker">Short-Form Video Hooks</span>
+            <h3>Mistake-first hook</h3>
+            <pre class="prompt-text" data-role="lib-prompt">Write a 30-second Reel script about [topic].
+Start with the most common mistake [audience] make, stated bluntly.
+Then show the fix in 3 steps, each one action, no lecture.
+Keep sentences short enough to say on camera. End with: "Save this before you forget it."</pre>
+            <button type="button" class="btn-ghost js-lib-copy">Copy prompt</button>
+          </article>
+          <article class="prompt-card" data-cat="video">
+            <span class="kicker">Short-Form Video Hooks</span>
+            <h3>Before / after in 30 seconds</h3>
+            <pre class="prompt-text" data-role="lib-prompt">Write a 30-second before/after script about [topic] for [audience].
+Structure: the old way in one line, the single change, the new way in one line, then the result in concrete terms.
+Write it as spoken lines, not bullet points. First line must work as the hook on its own.</pre>
+            <button type="button" class="btn-ghost js-lib-copy">Copy prompt</button>
+          </article>
+          <article class="prompt-card" data-cat="linkedin">
+            <span class="kicker">B2B/LinkedIn</span>
+            <h3>Contrarian LinkedIn take</h3>
+            <pre class="prompt-text" data-role="lib-prompt">Write a LinkedIn post of 100–150 words arguing an unpopular opinion about [topic].
+Structure: the claim in the first line, two reasons it is true, one honest concession, then a better rule to follow.
+Tone: direct. Short paragraphs. No "excited to announce" filler, no hashtag stuffing. End with a question that invites disagreement.</pre>
+            <button type="button" class="btn-ghost js-lib-copy">Copy prompt</button>
+          </article>
+          <article class="prompt-card" data-cat="linkedin">
+            <span class="kicker">B2B/LinkedIn</span>
+            <h3>Lead-magnet LinkedIn post</h3>
+            <pre class="prompt-text" data-role="lib-prompt">Write a LinkedIn post that offers a free [lead magnet] about [topic] to [audience].
+Open with the painful problem in their words. Explain what the resource fixes in two lines. Tell them exactly how to get it in one line.
+Keep it under 120 words. No hype adjectives, no fake urgency.</pre>
+            <button type="button" class="btn-ghost js-lib-copy">Copy prompt</button>
+          </article>
+          <article class="prompt-card" data-cat="linkedin">
+            <span class="kicker">B2B/LinkedIn</span>
+            <h3>Founder story post</h3>
+            <pre class="prompt-text" data-role="lib-prompt">Write a LinkedIn story post about a real [topic] failure and the lesson it produced.
+Structure: one specific scene, the decision, the result, the rule you use now.
+Write it like you are telling a friend, not a press release. End with one question for [audience].</pre>
+            <button type="button" class="btn-ghost js-lib-copy">Copy prompt</button>
+          </article>
+          <article class="prompt-card" data-cat="seo">
+            <span class="kicker">SEO &amp; AIEO</span>
+            <h3>Search + AI-overview blog outline</h3>
+            <pre class="prompt-text" data-role="lib-prompt">Build a blog outline about [topic] that can rank on Google and get cited by AI overviews.
+Give me: a title under 60 characters, a 2-sentence intro that answers the question directly, 5 H2 sections each answering one sub-question, and a 4-question FAQ block written as direct answers.
+Audience: [audience]. No fluff sections, no keyword stuffing.</pre>
+            <button type="button" class="btn-ghost js-lib-copy">Copy prompt</button>
+          </article>
+          <article class="prompt-card" data-cat="seo">
+            <span class="kicker">SEO &amp; AIEO</span>
+            <h3>FAQ block for AI answers</h3>
+            <pre class="prompt-text" data-role="lib-prompt">Write 6 FAQ questions and answers about [topic] that a search engine or AI answer engine can quote directly.
+Each answer: 40–60 words, starts with the direct answer, then one supporting detail.
+Cover what [audience] actually ask, not what a brochure would say. Plain language only.</pre>
+            <button type="button" class="btn-ghost js-lib-copy">Copy prompt</button>
+          </article>
+          <article class="prompt-card" data-cat="seo">
+            <span class="kicker">SEO &amp; AIEO</span>
+            <h3>Comparison post that ranks</h3>
+            <pre class="prompt-text" data-role="lib-prompt">Write an outline for an "X vs Y" comparison post about [topic] for [audience].
+Include: a verdict up top, a comparison table (features, price, best for), a "who should pick X" and "who should pick Y" section, and one honest drawback for each side.
+Be fair to both options. No invented prices or specs.</pre>
+            <button type="button" class="btn-ghost js-lib-copy">Copy prompt</button>
+          </article>
+          <article class="prompt-card" data-cat="outreach">
+            <span class="kicker">Cold Outreach</span>
+            <h3>Cold email that gets replies</h3>
+            <pre class="prompt-text" data-role="lib-prompt">Write a cold email under 90 words to [audience] about [topic].
+Structure: one line proving you looked at their work, one line naming their specific problem, one line with the outcome you can deliver, one low-pressure question.
+Subject line: under 6 words, no clickbait. No "I hope you're doing well."</pre>
+            <button type="button" class="btn-ghost js-lib-copy">Copy prompt</button>
+          </article>
+          <article class="prompt-card" data-cat="outreach">
+            <span class="kicker">Cold Outreach</span>
+            <h3>Warm DM follow-up</h3>
+            <pre class="prompt-text" data-role="lib-prompt">Write a follow-up DM to someone who did not reply about [topic].
+Keep it to 3 sentences: a useful observation or free tip first, a soft reminder second, an easy out third ("no worries if now isn't the time").
+Friendly, not pushy. No guilt, no fake deadlines.</pre>
+            <button type="button" class="btn-ghost js-lib-copy">Copy prompt</button>
+          </article>
+          <article class="prompt-card" data-cat="outreach">
+            <span class="kicker">Cold Outreach</span>
+            <h3>Breakup email</h3>
+            <pre class="prompt-text" data-role="lib-prompt">Write a final-touch "breakup" email to [audience] about [topic].
+Three short paragraphs: what you offered, why you are closing the loop, and a genuinely useful free takeaway they keep either way.
+End with one line: the door stays open if they want it. Under 100 words total.</pre>
+            <button type="button" class="btn-ghost js-lib-copy">Copy prompt</button>
+          </article>
+        </div>
+        <p class="lib-note">Want 25 more variations sent to your inbox? <a href="#signup">Get the free weekly pack</a> — the generator stays free either way.</p>
+      </div>
+    </section>
+
     <section id="how-it-works">
       <div class="wrap">
         <div class="section-head">
@@ -188,6 +315,7 @@
           <p>Same tool, pages written for the search terms people actually type.</p>
         </div>
         <div class="more-tools">
+          <a class="card" href="generator/"><h3>AI prompt generator</h3><p>Three hooks plus three paste-ready prompts in one go, for any topic, platform, and tone.</p></a>
           <a class="card" href="tiktok-hook-generator.html"><h3>TikTok hook generator</h3><p>Opening lines built for the first second on TikTok, plus the prompt to write the rest of the script.</p></a>
           <a class="card" href="youtube-hook-generator.html"><h3>YouTube hook generator</h3><p>Cold opens for Shorts and longer videos, matched with a prompt your model can follow.</p></a>
           <a class="card" href="instagram-reel-hooks.html"><h3>Instagram Reel hooks</h3><p>Scroll-stopping Reel openers and a prompt that also drafts the caption.</p></a>
@@ -217,6 +345,7 @@
           <a href="#signup">Get the pack</a>
         </nav>
         <nav class="seo-links" aria-label="Generators">
+          <a href="generator/">AI prompt generator</a>
           <a href="tiktok-hook-generator.html">TikTok hook generator</a>
           <a href="youtube-hook-generator.html">YouTube hook generator</a>
           <a href="instagram-reel-hooks.html">Instagram Reel hooks</a>

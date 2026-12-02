@@ -676,3 +676,76 @@
     prompts: PROMPTS
   };
 })();
+
+/* DualGen prompt library — filter tabs + copy buttons (homepage listicle). */
+(function () {
+  "use strict";
+
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function (resolve, reject) {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        resolve();
+      } catch (e) {
+        reject(e);
+      } finally {
+        document.body.removeChild(ta);
+      }
+    });
+  }
+
+  function initLibrary() {
+    var grid = document.getElementById("prompt-grid");
+    if (!grid) return;
+
+    var buttons = Array.prototype.slice.call(document.querySelectorAll(".filter-btn"));
+    var cards = Array.prototype.slice.call(grid.querySelectorAll(".prompt-card"));
+
+    buttons.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var filter = btn.getAttribute("data-filter");
+        buttons.forEach(function (b) {
+          var active = b === btn;
+          b.classList.toggle("is-active", active);
+          b.setAttribute("aria-pressed", active ? "true" : "false");
+        });
+        cards.forEach(function (card) {
+          card.hidden = filter !== "all" && card.getAttribute("data-cat") !== filter;
+        });
+      });
+    });
+
+    grid.addEventListener("click", function (event) {
+      var btn = event.target.closest(".js-lib-copy");
+      if (!btn) return;
+      var card = btn.closest(".prompt-card");
+      var pre = card && card.querySelector('[data-role="lib-prompt"]');
+      if (!pre) return;
+      copyText(pre.textContent).then(function () {
+        var old = btn.textContent;
+        btn.textContent = "Copied!";
+        btn.classList.add("is-copied");
+        setTimeout(function () {
+          btn.textContent = old;
+          btn.classList.remove("is-copied");
+        }, 1600);
+      }).catch(function () {});
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initLibrary);
+  } else {
+    initLibrary();
+  }
+})();
