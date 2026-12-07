@@ -37,22 +37,22 @@
 }
 
 :root {
-  --paper: #f3efe6;
-  --paper-2: #e9e3d6;
-  --cream: #fffbf4;
-  --ink: #161410;
-  --ink-soft: #3f3a33;
-  --muted: #6f6a62;
-  --line: #d9d2c6;
-  --teal: #0c6b66;
-  --teal-deep: #084f4b;
-  --teal-soft: #d7ecea;
-  --copper: #c46b2a;
-  --copper-soft: #f3e1d1;
-  --danger: #8a2b1f;
+  --paper: #080b09;
+  --paper-2: #101710;
+  --cream: #141b16;
+  --ink: #f4f7f2;
+  --ink-soft: #d0d9cf;
+  --muted: #a7b5a5;
+  --line: #344331;
+  --teal: #a3e635;
+  --teal-deep: #bef264;
+  --teal-soft: #192a16;
+  --copper: #d7b879;
+  --copper-soft: #282315;
+  --danger: #ff9a91;
   --radius: 18px;
   --radius-sm: 12px;
-  --shadow: 0 18px 40px rgba(22, 20, 16, 0.08);
+  --shadow: 0 18px 40px rgba(0, 0, 0, 0.08);
   --font-serif: "Fraunces", Georgia, "Times New Roman", serif;
   --font-sans: "Outfit", "Segoe UI", system-ui, sans-serif;
   --space: clamp(1.25rem, 4vw, 2.5rem);
@@ -90,8 +90,8 @@ body {
   font-size: 1.0625rem;
   line-height: 1.6;
   background:
-    radial-gradient(900px 480px at 8% -8%, rgba(12, 107, 102, 0.09), transparent 55%),
-    radial-gradient(720px 420px at 100% 0%, rgba(196, 107, 42, 0.08), transparent 50%),
+    radial-gradient(900px 480px at 8% -8%, rgba(163, 230, 53, 0.09), transparent 55%),
+    radial-gradient(720px 420px at 100% 0%, rgba(215, 184, 121, 0.08), transparent 50%),
     var(--paper);
   min-height: 100vh;
 }
@@ -468,7 +468,7 @@ h3 {
 }
 
 .mini-tool .label { color: var(--teal-deep); }
-.mini-prompt .label { color: #8a4516; }
+.mini-prompt .label { color: #e5c889; }
 
 .mini p {
   margin: 0;
@@ -529,14 +529,14 @@ section {
 
 .placeholder {
   position: relative;
-  border: 1.5px dashed #b9b1a3;
+  border: 1.5px dashed #657257;
   background:
     repeating-linear-gradient(
       -45deg,
       transparent,
       transparent 8px,
-      rgba(22, 20, 16, 0.015) 8px,
-      rgba(22, 20, 16, 0.015) 9px
+      rgba(0, 0, 0, 0.015) 8px,
+      rgba(0, 0, 0, 0.015) 9px
     ),
     var(--cream);
 }
@@ -546,8 +546,8 @@ section {
   margin-bottom: 0.65rem;
   padding: 0.18rem 0.45rem;
   border-radius: 999px;
-  background: #ece4a8;
-  color: #4a420d;
+  background: #332b19;
+  color: #f1d48e;
   font-size: 0.68rem;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -615,7 +615,7 @@ section {
 
 .band p {
   margin: 0;
-  color: #d4cfc4;
+  color: #cbd5c8;
   max-width: 38rem;
 }
 
@@ -969,7 +969,7 @@ tr:last-child td {
 
 .pack-offer.is-highlight {
   border-color: var(--teal);
-  box-shadow: 0 0 0 4px rgba(12, 107, 102, 0.12), var(--shadow);
+  box-shadow: 0 0 0 4px rgba(163, 230, 53, 0.12), var(--shadow);
 }
 
 .pack-offer h2,
@@ -1021,7 +1021,7 @@ tr:last-child td {
 }
 
 .sponsor-slot {
-  border: 1.5px dashed #b9b1a3;
+  border: 1.5px dashed #657257;
   border-radius: var(--radius-sm);
   padding: 0.85rem 1rem;
   margin-top: 1rem;
@@ -1166,7 +1166,7 @@ tr:last-child td {
   width: auto;
   max-width: 100%;
   object-fit: contain;
-  box-shadow: 0 10px 24px rgba(22, 20, 16, 0.18);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
 }
 
 .book-cover--none {
@@ -1218,3 +1218,19 @@ tr:last-child td {
   font-size: 1.35rem;
   letter-spacing: -0.02em;
 }
+
+/* Intelligence Vault — unified brand system */
+:root{color-scheme:dark;--font-serif:"Outfit","Segoe UI",system-ui,sans-serif;--shadow:0 18px 48px rgba(0,0,0,.36);--radius:16px}
+body{background:radial-gradient(ellipse at 12% 0%,rgba(163,230,53,.09),transparent 36%),radial-gradient(ellipse at 100% 12%,rgba(215,184,121,.06),transparent 28%),var(--paper)}
+.site-header{background:#090e0b;border-bottom:1px solid var(--line)}
+.brand{color:var(--teal);font-weight:700;letter-spacing:-.045em}.brand:hover{color:var(--teal-deep)}
+.nav a:hover,.site-footer a:hover{color:var(--teal)}
+h1,h2,h3{font-weight:700;letter-spacing:-.045em}h1{color:#f4f7f2}h2{color:#f4f7f2}.eyebrow,.kicker{color:var(--copper)}
+.btn,.btn:hover,.filter-btn.is-active{color:#10170c}.btn{box-shadow:0 4px 22px rgba(163,230,53,.13)}.btn-secondary,.btn-secondary:hover{color:var(--ink);box-shadow:none}.btn-ghost:hover{border-color:var(--teal);color:var(--teal)}
+.band{background:#101710;color:var(--ink);border:1px solid var(--copper)}.band h2{color:var(--ink)}.band .btn,.band .btn:hover{background:var(--teal);color:#10170c}.skip{background:var(--teal);color:#10170c}
+.issue-card,.gen-card,.pack-offer,.prompt-card,.card,.book-card,.pair-card,.thanks-card{background:linear-gradient(145deg,#172019,#101610);border-color:var(--line)}
+.gen-card,.pack-offer{border-top-color:var(--copper)}.prompt-card:hover,.book-card:hover{border-color:#778e50}.book-price,.card .num{color:var(--teal)}.book-cover{background:#0a100b}.mini-tool{border:1px solid #344c23}.mini-prompt{border:1px solid #5d4b2c}
+input::placeholder,textarea::placeholder{color:#9ba99b;opacity:1}select option{background:#141b16;color:#f4f7f2}
+:focus-visible{outline:2px solid var(--teal);outline-offset:4px}
+#intelligence-vault{scroll-margin-top:1rem}#intelligence-vault article:hover{border-color:var(--teal)!important}#intelligence-vault article a:hover{background:var(--teal-deep)!important}
+@media(max-width:519px){.nav{gap:.55rem .85rem}.nav a{font-size:.88rem}.hero{padding-top:2rem}.gen-actions .btn{flex:1 1 auto}.header-cta{font-size:.85rem}.brand{font-size:1.22rem}}
