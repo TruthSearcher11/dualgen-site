@@ -1,0 +1,22 @@
+# DualGenAI
+> AI tools, software, digital products, and business services. The prompt and hook generator runs in the browser and is free. It is not a live model.
+
+## Live facts
+- Operator: Patrick Totten, Quincy, Massachusetts.
+- Website: https://dualgenai.com
+- Generator: formula engine, no account, no API key.
+- Website Conversion Quick Fix: $397. Stripe payments are not activated on the flagship. The two-business-day clock starts only after payment, approved scope, and confirmed access.
+- Books: purchased on Gumroad, not on this site.
+- Four approved drafts (Commercial Operating System $79, 30 AI Automation Opportunities Dossier $39, Viral Hook and Prompt Vault $29, Local Trades Agency-in-a-Box $297) are not for sale until Gumroad files are attached and listings are published.
+- Software products are upcoming or pre-release. They are not cloud SaaS.
+- Inquiry forms do not confirm delivery until an inbox is connected.
+
+## Primary pages
+- https://dualgenai.com/
+- https://dualgenai.com/tools
+- https://dualgenai.com/software
+- https://dualgenai.com/marketplace
+- https://dualgenai.com/services/website-quick-fix
+- https://dualgenai.com/books
+- https://dualgenai.com/intelligence
+- https://dualgenai.com/privacy

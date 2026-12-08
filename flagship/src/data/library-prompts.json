@@ -1,0 +1,74 @@
+[
+  {
+    "id": "the-3-second-pattern-interrupt",
+    "title": "The 3-second pattern interrupt",
+    "category": "Short-form video",
+    "prompt": "Write a 25-second TikTok script about [topic] for [audience].\nOpen with a pattern interrupt: a surprising claim, a mistake, or a number — no greeting, no \"in this video\".\nThen: one idea, one concrete example, one line telling viewers what to do next.\nTone: direct. Add 4 short on-screen text lines. End with a comment prompt."
+  },
+  {
+    "id": "mistake-first-hook",
+    "title": "Mistake-first hook",
+    "category": "Short-form video",
+    "prompt": "Write a 30-second Reel script about [topic].\nStart with the most common mistake [audience] make, stated bluntly.\nThen show the fix in 3 steps, each one action, no lecture.\nKeep sentences short enough to say on camera. End with: \"Save this before you forget it.\""
+  },
+  {
+    "id": "before--after-in-30-seconds",
+    "title": "Before / after in 30 seconds",
+    "category": "Short-form video",
+    "prompt": "Write a 30-second before/after script about [topic] for [audience].\nStructure: the old way in one line, the single change, the new way in one line, then the result in concrete terms.\nWrite it as spoken lines, not bullet points. First line must work as the hook on its own."
+  },
+  {
+    "id": "contrarian-linkedin-take",
+    "title": "Contrarian LinkedIn take",
+    "category": "B2B / LinkedIn",
+    "prompt": "Write a LinkedIn post of 100–150 words arguing an unpopular opinion about [topic].\nStructure: the claim in the first line, two reasons it is true, one honest concession, then a better rule to follow.\nTone: direct. Short paragraphs. No \"excited to announce\" filler, no hashtag stuffing. End with a question that invites disagreement."
+  },
+  {
+    "id": "lead-magnet-linkedin-post",
+    "title": "Lead-magnet LinkedIn post",
+    "category": "B2B / LinkedIn",
+    "prompt": "Write a LinkedIn post that offers a free [lead magnet] about [topic] to [audience].\nOpen with the painful problem in their words. Explain what the resource fixes in two lines. Tell them exactly how to get it in one line.\nKeep it under 120 words. No hype adjectives, no fake urgency."
+  },
+  {
+    "id": "founder-story-post",
+    "title": "Founder story post",
+    "category": "B2B / LinkedIn",
+    "prompt": "Write a LinkedIn story post about a real [topic] failure and the lesson it produced.\nStructure: one specific scene, the decision, the result, the rule you use now.\nWrite it like you are telling a friend, not a press release. End with one question for [audience]."
+  },
+  {
+    "id": "search-+-ai-overview-blog-outline",
+    "title": "Search + AI-overview blog outline",
+    "category": "SEO and AEO",
+    "prompt": "Build a blog outline about [topic] that can rank on Google and get cited by AI overviews.\nGive me: a title under 60 characters, a 2-sentence intro that answers the question directly, 5 H2 sections each answering one sub-question, and a 4-question FAQ block written as direct answers.\nAudience: [audience]. No fluff sections, no keyword stuffing."
+  },
+  {
+    "id": "faq-block-for-ai-answers",
+    "title": "FAQ block for AI answers",
+    "category": "SEO and AEO",
+    "prompt": "Write 6 FAQ questions and answers about [topic] that a search engine or AI answer engine can quote directly.\nEach answer: 40–60 words, starts with the direct answer, then one supporting detail.\nCover what [audience] actually ask, not what a brochure would say. Plain language only."
+  },
+  {
+    "id": "comparison-post-that-ranks",
+    "title": "Comparison post that ranks",
+    "category": "SEO and AEO",
+    "prompt": "Write an outline for an \"X vs Y\" comparison post about [topic] for [audience].\nInclude: a verdict up top, a comparison table (features, price, best for), a \"who should pick X\" and \"who should pick Y\" section, and one honest drawback for each side.\nBe fair to both options. No invented prices or specs."
+  },
+  {
+    "id": "cold-email-that-gets-replies",
+    "title": "Cold email that gets replies",
+    "category": "Cold outreach",
+    "prompt": "Write a cold email under 90 words to [audience] about [topic].\nStructure: one line proving you looked at their work, one line naming their specific problem, one line with the outcome you can deliver, one low-pressure question.\nSubject line: under 6 words, no clickbait. No \"I hope you're doing well.\""
+  },
+  {
+    "id": "warm-dm-follow-up",
+    "title": "Warm DM follow-up",
+    "category": "Cold outreach",
+    "prompt": "Write a follow-up DM to someone who did not reply about [topic].\nKeep it to 3 sentences: a useful observation or free tip first, a soft reminder second, an easy out third (\"no worries if now isn't the time\").\nFriendly, not pushy. No guilt, no fake deadlines."
+  },
+  {
+    "id": "breakup-email",
+    "title": "Breakup email",
+    "category": "Cold outreach",
+    "prompt": "Write a final-touch \"breakup\" email to [audience] about [topic].\nThree short paragraphs: what you offered, why you are closing the loop, and a genuinely useful free takeaway they keep either way.\nEnd with one line: the door stays open if they want it. Under 100 words total."
+  }
+]

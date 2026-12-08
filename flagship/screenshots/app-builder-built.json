@@ -1,0 +1,38 @@
+{
+  "url": "http://127.0.0.1:8081/",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "DualGenAI — Intelligence. Innovation. Execution.",
+      "hasCanvas": false,
+      "bodyTextLen": 5077,
+      "bodyTextHash": "73245eef48c82d4ccdcd4e448e3405ada4b8c9ec69864377784b121bc3531f81",
+      "bodyTextPrefix": "Skip to content DualGenAI AI tools Software Marketplace Services",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-built.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "DualGenAI — Intelligence. Innovation. Execution.",
+      "hasCanvas": false,
+      "bodyTextLen": 5011,
+      "bodyTextHash": "74d8234c65b4b7d5f800835ecdc8b6ef0c724581f827f3756e55988188f083d8",
+      "bodyTextPrefix": "Skip to content DualGenAI Menu DUALGENAI Intelligence. Innovatio",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-built-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/app-builder-built.json",
+  "divergesFromBaseline": false,
+  "baselineReasons": []
+}
