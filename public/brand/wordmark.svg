@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 36" role="img" aria-label="DualGenAI">
+  <rect width="220" height="36" fill="none"/>
+  <rect x="0" y="6" width="7" height="24" rx="1.5" fill="#C6F135"/>
+  <rect x="11" y="6" width="7" height="24" rx="1.5" fill="#F4F7F2"/>
+  <text x="28" y="26" font-family="Outfit, ui-sans-serif, system-ui, sans-serif" font-size="20" font-weight="560" fill="#F4F7F2" letter-spacing="-0.03em">DualGenAI</text>
+</svg>
