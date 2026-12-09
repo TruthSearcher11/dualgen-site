@@ -1,0 +1,9 @@
+{
+  "name": "dualgen-site",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "bash decode-assets.sh"
+  },
+  "description": "DualGen static site for Cloudflare Pages"
+}
