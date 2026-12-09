@@ -15,24 +15,32 @@ import { Route as BlogPromptGeneratorRouteImport } from './routes/blog-prompt-ge
 import { Route as BooksRouteImport } from './routes/books'
 import { Route as ChatgptPromptGeneratorRouteImport } from './routes/chatgpt-prompt-generator'
 import { Route as ColdEmailPromptGeneratorRouteImport } from './routes/cold-email-prompt-generator'
+import { Route as CompareRouteImport } from './routes/compare'
+import { Route as DemoRouteImport } from './routes/demo'
+import { Route as EcosystemRouteImport } from './routes/ecosystem'
 import { Route as EmailSubjectLineGeneratorRouteImport } from './routes/email-subject-line-generator'
+import { Route as EnterpriseRouteImport } from './routes/enterprise'
 import { Route as FacebookReelsHooksRouteImport } from './routes/facebook-reels-hooks'
 import { Route as FacelessYoutubeChannelHooksRouteImport } from './routes/faceless-youtube-channel-hooks'
 import { Route as GeneratorRouteImport } from './routes/generator'
 import { Route as InquireRouteImport } from './routes/inquire'
 import { Route as InstagramReelHooksRouteImport } from './routes/instagram-reel-hooks'
 import { Route as LinkedinHookGeneratorRouteImport } from './routes/linkedin-hook-generator'
+import { Route as OsRouteImport } from './routes/os'
 import { Route as PinterestVideoPinHooksRouteImport } from './routes/pinterest-video-pin-hooks'
 import { Route as PodcastPromptGeneratorRouteImport } from './routes/podcast-prompt-generator'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as RegisterRouteImport } from './routes/register'
 import { Route as SponsorRouteImport } from './routes/sponsor'
 import { Route as StatusRouteImport } from './routes/status'
+import { Route as StudioRouteImport } from './routes/studio'
 import { Route as ThankYouRouteImport } from './routes/thank-you'
 import { Route as TiktokHookGeneratorRouteImport } from './routes/tiktok-hook-generator'
 import { Route as XHookGeneratorRouteImport } from './routes/x-hook-generator'
 import { Route as YoutubeHookGeneratorRouteImport } from './routes/youtube-hook-generator'
 import { Route as GoIdRouteImport } from './routes/go/$id'
+import { Route as IndustriesIndexRouteImport } from './routes/industries/index'
+import { Route as IndustriesSlugRouteImport } from './routes/industries/$slug'
 import { Route as IntelligenceIndexRouteImport } from './routes/intelligence/index'
 import { Route as IntelligenceSlugRouteImport } from './routes/intelligence/$slug'
 import { Route as MarketplaceIndexRouteImport } from './routes/marketplace/index'
@@ -40,6 +48,7 @@ import { Route as MarketplaceSlugRouteImport } from './routes/marketplace/$slug'
 import { Route as ServicesIndexRouteImport } from './routes/services/index'
 import { Route as ServicesSlugRouteImport } from './routes/services/$slug'
 import { Route as ServicesWebsiteQuickFixRouteImport } from './routes/services/website-quick-fix'
+import { Route as ServicesWebsiteReconstructionRouteImport } from './routes/services/website-reconstruction'
 import { Route as SoftwareIndexRouteImport } from './routes/software/index'
 import { Route as SoftwareSlugRouteImport } from './routes/software/$slug'
 import { Route as ToolsIndexRouteImport } from './routes/tools/index'
@@ -76,12 +85,32 @@ const ColdEmailPromptGeneratorRoute =
     path: '/cold-email-prompt-generator',
     getParentRoute: () => rootRouteImport,
   } as any)
+const CompareRoute = CompareRouteImport.update({
+  id: '/compare',
+  path: '/compare',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DemoRoute = DemoRouteImport.update({
+  id: '/demo',
+  path: '/demo',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EcosystemRoute = EcosystemRouteImport.update({
+  id: '/ecosystem',
+  path: '/ecosystem',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const EmailSubjectLineGeneratorRoute =
   EmailSubjectLineGeneratorRouteImport.update({
     id: '/email-subject-line-generator',
     path: '/email-subject-line-generator',
     getParentRoute: () => rootRouteImport,
   } as any)
+const EnterpriseRoute = EnterpriseRouteImport.update({
+  id: '/enterprise',
+  path: '/enterprise',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const FacebookReelsHooksRoute = FacebookReelsHooksRouteImport.update({
   id: '/facebook-reels-hooks',
   path: '/facebook-reels-hooks',
@@ -111,6 +140,11 @@ const InstagramReelHooksRoute = InstagramReelHooksRouteImport.update({
 const LinkedinHookGeneratorRoute = LinkedinHookGeneratorRouteImport.update({
   id: '/linkedin-hook-generator',
   path: '/linkedin-hook-generator',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OsRoute = OsRouteImport.update({
+  id: '/os',
+  path: '/os',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PinterestVideoPinHooksRoute = PinterestVideoPinHooksRouteImport.update({
@@ -143,6 +177,11 @@ const StatusRoute = StatusRouteImport.update({
   path: '/status',
   getParentRoute: () => rootRouteImport,
 } as any)
+const StudioRoute = StudioRouteImport.update({
+  id: '/studio',
+  path: '/studio',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ThankYouRoute = ThankYouRouteImport.update({
   id: '/thank-you',
   path: '/thank-you',
@@ -166,6 +205,16 @@ const YoutubeHookGeneratorRoute = YoutubeHookGeneratorRouteImport.update({
 const GoIdRoute = GoIdRouteImport.update({
   id: '/go/$id',
   path: '/go/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const IndustriesIndexRoute = IndustriesIndexRouteImport.update({
+  id: '/industries/',
+  path: '/industries/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const IndustriesSlugRoute = IndustriesSlugRouteImport.update({
+  id: '/industries/$slug',
+  path: '/industries/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const IntelligenceIndexRoute = IntelligenceIndexRouteImport.update({
@@ -203,6 +252,12 @@ const ServicesWebsiteQuickFixRoute = ServicesWebsiteQuickFixRouteImport.update({
   path: '/services/website-quick-fix',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ServicesWebsiteReconstructionRoute =
+  ServicesWebsiteReconstructionRouteImport.update({
+    id: '/services/website-reconstruction',
+    path: '/services/website-reconstruction',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const SoftwareIndexRoute = SoftwareIndexRouteImport.update({
   id: '/software/',
   path: '/software/',
@@ -231,30 +286,39 @@ export interface FileRoutesByFullPath {
   '/books': typeof BooksRoute
   '/chatgpt-prompt-generator': typeof ChatgptPromptGeneratorRoute
   '/cold-email-prompt-generator': typeof ColdEmailPromptGeneratorRoute
+  '/compare': typeof CompareRoute
+  '/demo': typeof DemoRoute
+  '/ecosystem': typeof EcosystemRoute
   '/email-subject-line-generator': typeof EmailSubjectLineGeneratorRoute
+  '/enterprise': typeof EnterpriseRoute
   '/facebook-reels-hooks': typeof FacebookReelsHooksRoute
   '/faceless-youtube-channel-hooks': typeof FacelessYoutubeChannelHooksRoute
   '/generator': typeof GeneratorRoute
   '/inquire': typeof InquireRoute
   '/instagram-reel-hooks': typeof InstagramReelHooksRoute
   '/linkedin-hook-generator': typeof LinkedinHookGeneratorRoute
+  '/os': typeof OsRoute
   '/pinterest-video-pin-hooks': typeof PinterestVideoPinHooksRoute
   '/podcast-prompt-generator': typeof PodcastPromptGeneratorRoute
   '/privacy': typeof PrivacyRoute
   '/register': typeof RegisterRoute
   '/sponsor': typeof SponsorRoute
   '/status': typeof StatusRoute
+  '/studio': typeof StudioRoute
   '/thank-you': typeof ThankYouRoute
   '/tiktok-hook-generator': typeof TiktokHookGeneratorRoute
   '/x-hook-generator': typeof XHookGeneratorRoute
   '/youtube-hook-generator': typeof YoutubeHookGeneratorRoute
   '/go/$id': typeof GoIdRoute
+  '/industries/$slug': typeof IndustriesSlugRoute
   '/intelligence/$slug': typeof IntelligenceSlugRoute
   '/marketplace/$slug': typeof MarketplaceSlugRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/services/website-quick-fix': typeof ServicesWebsiteQuickFixRoute
+  '/services/website-reconstruction': typeof ServicesWebsiteReconstructionRoute
   '/software/$slug': typeof SoftwareSlugRoute
   '/tools/$slug': typeof ToolsSlugRoute
+  '/industries/': typeof IndustriesIndexRoute
   '/intelligence/': typeof IntelligenceIndexRoute
   '/marketplace/': typeof MarketplaceIndexRoute
   '/services/': typeof ServicesIndexRoute
@@ -268,30 +332,39 @@ export interface FileRoutesByTo {
   '/books': typeof BooksRoute
   '/chatgpt-prompt-generator': typeof ChatgptPromptGeneratorRoute
   '/cold-email-prompt-generator': typeof ColdEmailPromptGeneratorRoute
+  '/compare': typeof CompareRoute
+  '/demo': typeof DemoRoute
+  '/ecosystem': typeof EcosystemRoute
   '/email-subject-line-generator': typeof EmailSubjectLineGeneratorRoute
+  '/enterprise': typeof EnterpriseRoute
   '/facebook-reels-hooks': typeof FacebookReelsHooksRoute
   '/faceless-youtube-channel-hooks': typeof FacelessYoutubeChannelHooksRoute
   '/generator': typeof GeneratorRoute
   '/inquire': typeof InquireRoute
   '/instagram-reel-hooks': typeof InstagramReelHooksRoute
   '/linkedin-hook-generator': typeof LinkedinHookGeneratorRoute
+  '/os': typeof OsRoute
   '/pinterest-video-pin-hooks': typeof PinterestVideoPinHooksRoute
   '/podcast-prompt-generator': typeof PodcastPromptGeneratorRoute
   '/privacy': typeof PrivacyRoute
   '/register': typeof RegisterRoute
   '/sponsor': typeof SponsorRoute
   '/status': typeof StatusRoute
+  '/studio': typeof StudioRoute
   '/thank-you': typeof ThankYouRoute
   '/tiktok-hook-generator': typeof TiktokHookGeneratorRoute
   '/x-hook-generator': typeof XHookGeneratorRoute
   '/youtube-hook-generator': typeof YoutubeHookGeneratorRoute
   '/go/$id': typeof GoIdRoute
+  '/industries/$slug': typeof IndustriesSlugRoute
   '/intelligence/$slug': typeof IntelligenceSlugRoute
   '/marketplace/$slug': typeof MarketplaceSlugRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/services/website-quick-fix': typeof ServicesWebsiteQuickFixRoute
+  '/services/website-reconstruction': typeof ServicesWebsiteReconstructionRoute
   '/software/$slug': typeof SoftwareSlugRoute
   '/tools/$slug': typeof ToolsSlugRoute
+  '/industries': typeof IndustriesIndexRoute
   '/intelligence': typeof IntelligenceIndexRoute
   '/marketplace': typeof MarketplaceIndexRoute
   '/services': typeof ServicesIndexRoute
@@ -306,30 +379,39 @@ export interface FileRoutesById {
   '/books': typeof BooksRoute
   '/chatgpt-prompt-generator': typeof ChatgptPromptGeneratorRoute
   '/cold-email-prompt-generator': typeof ColdEmailPromptGeneratorRoute
+  '/compare': typeof CompareRoute
+  '/demo': typeof DemoRoute
+  '/ecosystem': typeof EcosystemRoute
   '/email-subject-line-generator': typeof EmailSubjectLineGeneratorRoute
+  '/enterprise': typeof EnterpriseRoute
   '/facebook-reels-hooks': typeof FacebookReelsHooksRoute
   '/faceless-youtube-channel-hooks': typeof FacelessYoutubeChannelHooksRoute
   '/generator': typeof GeneratorRoute
   '/inquire': typeof InquireRoute
   '/instagram-reel-hooks': typeof InstagramReelHooksRoute
   '/linkedin-hook-generator': typeof LinkedinHookGeneratorRoute
+  '/os': typeof OsRoute
   '/pinterest-video-pin-hooks': typeof PinterestVideoPinHooksRoute
   '/podcast-prompt-generator': typeof PodcastPromptGeneratorRoute
   '/privacy': typeof PrivacyRoute
   '/register': typeof RegisterRoute
   '/sponsor': typeof SponsorRoute
   '/status': typeof StatusRoute
+  '/studio': typeof StudioRoute
   '/thank-you': typeof ThankYouRoute
   '/tiktok-hook-generator': typeof TiktokHookGeneratorRoute
   '/x-hook-generator': typeof XHookGeneratorRoute
   '/youtube-hook-generator': typeof YoutubeHookGeneratorRoute
   '/go/$id': typeof GoIdRoute
+  '/industries/$slug': typeof IndustriesSlugRoute
   '/intelligence/$slug': typeof IntelligenceSlugRoute
   '/marketplace/$slug': typeof MarketplaceSlugRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/services/website-quick-fix': typeof ServicesWebsiteQuickFixRoute
+  '/services/website-reconstruction': typeof ServicesWebsiteReconstructionRoute
   '/software/$slug': typeof SoftwareSlugRoute
   '/tools/$slug': typeof ToolsSlugRoute
+  '/industries/': typeof IndustriesIndexRoute
   '/intelligence/': typeof IntelligenceIndexRoute
   '/marketplace/': typeof MarketplaceIndexRoute
   '/services/': typeof ServicesIndexRoute
@@ -345,30 +427,39 @@ export interface FileRouteTypes {
     | '/books'
     | '/chatgpt-prompt-generator'
     | '/cold-email-prompt-generator'
+    | '/compare'
+    | '/demo'
+    | '/ecosystem'
     | '/email-subject-line-generator'
+    | '/enterprise'
     | '/facebook-reels-hooks'
     | '/faceless-youtube-channel-hooks'
     | '/generator'
     | '/inquire'
     | '/instagram-reel-hooks'
     | '/linkedin-hook-generator'
+    | '/os'
     | '/pinterest-video-pin-hooks'
     | '/podcast-prompt-generator'
     | '/privacy'
     | '/register'
     | '/sponsor'
     | '/status'
+    | '/studio'
     | '/thank-you'
     | '/tiktok-hook-generator'
     | '/x-hook-generator'
     | '/youtube-hook-generator'
     | '/go/$id'
+    | '/industries/$slug'
     | '/intelligence/$slug'
     | '/marketplace/$slug'
     | '/services/$slug'
     | '/services/website-quick-fix'
+    | '/services/website-reconstruction'
     | '/software/$slug'
     | '/tools/$slug'
+    | '/industries/'
     | '/intelligence/'
     | '/marketplace/'
     | '/services/'
@@ -382,30 +473,39 @@ export interface FileRouteTypes {
     | '/books'
     | '/chatgpt-prompt-generator'
     | '/cold-email-prompt-generator'
+    | '/compare'
+    | '/demo'
+    | '/ecosystem'
     | '/email-subject-line-generator'
+    | '/enterprise'
     | '/facebook-reels-hooks'
     | '/faceless-youtube-channel-hooks'
     | '/generator'
     | '/inquire'
     | '/instagram-reel-hooks'
     | '/linkedin-hook-generator'
+    | '/os'
     | '/pinterest-video-pin-hooks'
     | '/podcast-prompt-generator'
     | '/privacy'
     | '/register'
     | '/sponsor'
     | '/status'
+    | '/studio'
     | '/thank-you'
     | '/tiktok-hook-generator'
     | '/x-hook-generator'
     | '/youtube-hook-generator'
     | '/go/$id'
+    | '/industries/$slug'
     | '/intelligence/$slug'
     | '/marketplace/$slug'
     | '/services/$slug'
     | '/services/website-quick-fix'
+    | '/services/website-reconstruction'
     | '/software/$slug'
     | '/tools/$slug'
+    | '/industries'
     | '/intelligence'
     | '/marketplace'
     | '/services'
@@ -419,30 +519,39 @@ export interface FileRouteTypes {
     | '/books'
     | '/chatgpt-prompt-generator'
     | '/cold-email-prompt-generator'
+    | '/compare'
+    | '/demo'
+    | '/ecosystem'
     | '/email-subject-line-generator'
+    | '/enterprise'
     | '/facebook-reels-hooks'
     | '/faceless-youtube-channel-hooks'
     | '/generator'
     | '/inquire'
     | '/instagram-reel-hooks'
     | '/linkedin-hook-generator'
+    | '/os'
     | '/pinterest-video-pin-hooks'
     | '/podcast-prompt-generator'
     | '/privacy'
     | '/register'
     | '/sponsor'
     | '/status'
+    | '/studio'
     | '/thank-you'
     | '/tiktok-hook-generator'
     | '/x-hook-generator'
     | '/youtube-hook-generator'
     | '/go/$id'
+    | '/industries/$slug'
     | '/intelligence/$slug'
     | '/marketplace/$slug'
     | '/services/$slug'
     | '/services/website-quick-fix'
+    | '/services/website-reconstruction'
     | '/software/$slug'
     | '/tools/$slug'
+    | '/industries/'
     | '/intelligence/'
     | '/marketplace/'
     | '/services/'
@@ -457,30 +566,39 @@ export interface RootRouteChildren {
   BooksRoute: typeof BooksRoute
   ChatgptPromptGeneratorRoute: typeof ChatgptPromptGeneratorRoute
   ColdEmailPromptGeneratorRoute: typeof ColdEmailPromptGeneratorRoute
+  CompareRoute: typeof CompareRoute
+  DemoRoute: typeof DemoRoute
+  EcosystemRoute: typeof EcosystemRoute
   EmailSubjectLineGeneratorRoute: typeof EmailSubjectLineGeneratorRoute
+  EnterpriseRoute: typeof EnterpriseRoute
   FacebookReelsHooksRoute: typeof FacebookReelsHooksRoute
   FacelessYoutubeChannelHooksRoute: typeof FacelessYoutubeChannelHooksRoute
   GeneratorRoute: typeof GeneratorRoute
   InquireRoute: typeof InquireRoute
   InstagramReelHooksRoute: typeof InstagramReelHooksRoute
   LinkedinHookGeneratorRoute: typeof LinkedinHookGeneratorRoute
+  OsRoute: typeof OsRoute
   PinterestVideoPinHooksRoute: typeof PinterestVideoPinHooksRoute
   PodcastPromptGeneratorRoute: typeof PodcastPromptGeneratorRoute
   PrivacyRoute: typeof PrivacyRoute
   RegisterRoute: typeof RegisterRoute
   SponsorRoute: typeof SponsorRoute
   StatusRoute: typeof StatusRoute
+  StudioRoute: typeof StudioRoute
   ThankYouRoute: typeof ThankYouRoute
   TiktokHookGeneratorRoute: typeof TiktokHookGeneratorRoute
   XHookGeneratorRoute: typeof XHookGeneratorRoute
   YoutubeHookGeneratorRoute: typeof YoutubeHookGeneratorRoute
   GoIdRoute: typeof GoIdRoute
+  IndustriesSlugRoute: typeof IndustriesSlugRoute
   IntelligenceSlugRoute: typeof IntelligenceSlugRoute
   MarketplaceSlugRoute: typeof MarketplaceSlugRoute
   ServicesSlugRoute: typeof ServicesSlugRoute
   ServicesWebsiteQuickFixRoute: typeof ServicesWebsiteQuickFixRoute
+  ServicesWebsiteReconstructionRoute: typeof ServicesWebsiteReconstructionRoute
   SoftwareSlugRoute: typeof SoftwareSlugRoute
   ToolsSlugRoute: typeof ToolsSlugRoute
+  IndustriesIndexRoute: typeof IndustriesIndexRoute
   IntelligenceIndexRoute: typeof IntelligenceIndexRoute
   MarketplaceIndexRoute: typeof MarketplaceIndexRoute
   ServicesIndexRoute: typeof ServicesIndexRoute
@@ -532,11 +650,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ColdEmailPromptGeneratorRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/compare': {
+      id: '/compare'
+      path: '/compare'
+      fullPath: '/compare'
+      preLoaderRoute: typeof CompareRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/demo': {
+      id: '/demo'
+      path: '/demo'
+      fullPath: '/demo'
+      preLoaderRoute: typeof DemoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ecosystem': {
+      id: '/ecosystem'
+      path: '/ecosystem'
+      fullPath: '/ecosystem'
+      preLoaderRoute: typeof EcosystemRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/email-subject-line-generator': {
       id: '/email-subject-line-generator'
       path: '/email-subject-line-generator'
       fullPath: '/email-subject-line-generator'
       preLoaderRoute: typeof EmailSubjectLineGeneratorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/enterprise': {
+      id: '/enterprise'
+      path: '/enterprise'
+      fullPath: '/enterprise'
+      preLoaderRoute: typeof EnterpriseRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/facebook-reels-hooks': {
@@ -581,6 +727,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LinkedinHookGeneratorRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/os': {
+      id: '/os'
+      path: '/os'
+      fullPath: '/os'
+      preLoaderRoute: typeof OsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/pinterest-video-pin-hooks': {
       id: '/pinterest-video-pin-hooks'
       path: '/pinterest-video-pin-hooks'
@@ -623,6 +776,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof StatusRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/studio': {
+      id: '/studio'
+      path: '/studio'
+      fullPath: '/studio'
+      preLoaderRoute: typeof StudioRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/thank-you': {
       id: '/thank-you'
       path: '/thank-you'
@@ -656,6 +816,20 @@ declare module '@tanstack/react-router' {
       path: '/go/$id'
       fullPath: '/go/$id'
       preLoaderRoute: typeof GoIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/industries/': {
+      id: '/industries/'
+      path: '/industries'
+      fullPath: '/industries/'
+      preLoaderRoute: typeof IndustriesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/industries/$slug': {
+      id: '/industries/$slug'
+      path: '/industries/$slug'
+      fullPath: '/industries/$slug'
+      preLoaderRoute: typeof IndustriesSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/intelligence/': {
@@ -707,6 +881,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesWebsiteQuickFixRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/services/website-reconstruction': {
+      id: '/services/website-reconstruction'
+      path: '/services/website-reconstruction'
+      fullPath: '/services/website-reconstruction'
+      preLoaderRoute: typeof ServicesWebsiteReconstructionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/software/': {
       id: '/software/'
       path: '/software'
@@ -745,30 +926,39 @@ const rootRouteChildren: RootRouteChildren = {
   BooksRoute: BooksRoute,
   ChatgptPromptGeneratorRoute: ChatgptPromptGeneratorRoute,
   ColdEmailPromptGeneratorRoute: ColdEmailPromptGeneratorRoute,
+  CompareRoute: CompareRoute,
+  DemoRoute: DemoRoute,
+  EcosystemRoute: EcosystemRoute,
   EmailSubjectLineGeneratorRoute: EmailSubjectLineGeneratorRoute,
+  EnterpriseRoute: EnterpriseRoute,
   FacebookReelsHooksRoute: FacebookReelsHooksRoute,
   FacelessYoutubeChannelHooksRoute: FacelessYoutubeChannelHooksRoute,
   GeneratorRoute: GeneratorRoute,
   InquireRoute: InquireRoute,
   InstagramReelHooksRoute: InstagramReelHooksRoute,
   LinkedinHookGeneratorRoute: LinkedinHookGeneratorRoute,
+  OsRoute: OsRoute,
   PinterestVideoPinHooksRoute: PinterestVideoPinHooksRoute,
   PodcastPromptGeneratorRoute: PodcastPromptGeneratorRoute,
   PrivacyRoute: PrivacyRoute,
   RegisterRoute: RegisterRoute,
   SponsorRoute: SponsorRoute,
   StatusRoute: StatusRoute,
+  StudioRoute: StudioRoute,
   ThankYouRoute: ThankYouRoute,
   TiktokHookGeneratorRoute: TiktokHookGeneratorRoute,
   XHookGeneratorRoute: XHookGeneratorRoute,
   YoutubeHookGeneratorRoute: YoutubeHookGeneratorRoute,
   GoIdRoute: GoIdRoute,
+  IndustriesSlugRoute: IndustriesSlugRoute,
   IntelligenceSlugRoute: IntelligenceSlugRoute,
   MarketplaceSlugRoute: MarketplaceSlugRoute,
   ServicesSlugRoute: ServicesSlugRoute,
   ServicesWebsiteQuickFixRoute: ServicesWebsiteQuickFixRoute,
+  ServicesWebsiteReconstructionRoute: ServicesWebsiteReconstructionRoute,
   SoftwareSlugRoute: SoftwareSlugRoute,
   ToolsSlugRoute: ToolsSlugRoute,
+  IndustriesIndexRoute: IndustriesIndexRoute,
   IntelligenceIndexRoute: IntelligenceIndexRoute,
   MarketplaceIndexRoute: MarketplaceIndexRoute,
   ServicesIndexRoute: ServicesIndexRoute,

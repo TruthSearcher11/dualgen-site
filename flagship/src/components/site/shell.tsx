@@ -4,11 +4,10 @@ import { useState } from "react";
 import { LOCALES, useLocale } from "@/lib/i18n";
 
 const NAV = [
+  { to: "/ecosystem", label: "Ecosystem" },
   { to: "/tools", label: "AI tools" },
-  { to: "/software", label: "Software" },
   { to: "/marketplace", label: "Marketplace" },
   { to: "/services", label: "Services" },
-  { to: "/intelligence", label: "Intelligence" },
 ] as const;
 
 export function Shell({ children }: { children: React.ReactNode }) {
@@ -71,6 +70,8 @@ export function Shell({ children }: { children: React.ReactNode }) {
           <div className="text-sm">
             <p className="text-fg">Explore</p>
             <ul className="mt-3 space-y-2.5 text-muted">
+              <li><Link to="/ecosystem" className="hover:text-fg">Ecosystem</Link></li>
+              <li><Link to="/compare" className="hover:text-fg">Compare offers</Link></li>
               <li><Link to="/tools" className="hover:text-fg">AI tools</Link></li>
               <li><Link to="/books" className="hover:text-fg">Books</Link></li>
               <li><Link to="/marketplace" className="hover:text-fg">Marketplace</Link></li>

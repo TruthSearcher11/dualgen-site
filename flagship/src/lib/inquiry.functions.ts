@@ -1,11 +1,13 @@
 import { createServerFn } from "@tanstack/react-start";
 
 export type InquiryPayload = {
-  intent: "assessment" | "service" | "product" | "consultation";
+  intent: "assessment" | "service" | "product" | "consultation" | "pilot";
   name: string;
   email: string;
   company: string;
   website: string;
+  role: string;
+  timeline: string;
   message: string;
   consent: boolean;
   companyWebsite: string;

@@ -1,22 +1,26 @@
 import { useEffect, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { submitInquiry, type InquiryPayload } from "@/lib/inquiry.functions";
+import { trackLead } from "@/lib/track";
 
 const INTENTS = [
   { id: "assessment", label: "Complimentary website assessment" },
   { id: "service", label: "Service inquiry" },
   { id: "product", label: "Product inquiry" },
   { id: "consultation", label: "Consultation request" },
+  { id: "pilot", label: "Pilot or demonstration application" },
 ] as const;
 
 export function InquiryForm({
   intent = "assessment",
   subject = "",
   compact = false,
+  qualify = false,
 }: {
   intent?: InquiryPayload["intent"];
   subject?: string;
   compact?: boolean;
+  qualify?: boolean;
 }) {
   const send = useServerFn(submitInquiry);
   const [startedAt, setStartedAt] = useState(0);
@@ -49,6 +53,8 @@ export function InquiryForm({
       email: String(form.get("email") || "").trim(),
       company: String(form.get("company") || "").trim(),
       website: String(form.get("website") || "").trim(),
+      role: String(form.get("role") || "").trim(),
+      timeline: String(form.get("timeline") || "").trim(),
       message: String(form.get("message") || "").trim(),
       consent: form.get("consent") === "yes",
       companyWebsite: String(form.get("company_website") || ""),
@@ -69,6 +75,7 @@ export function InquiryForm({
       return;
     }
     setStatus("working");
+    trackLead(payload.intent, payload.path);
     const text = [
       `Intent: ${payload.intent}`,
       subject ? `Subject: ${subject}` : "",
@@ -76,6 +83,8 @@ export function InquiryForm({
       `Email: ${payload.email}`,
       `Company: ${payload.company || "—"}`,
       `Website: ${payload.website || "—"}`,
+      `Role: ${payload.role || "—"}`,
+      `Timeline: ${payload.timeline || "—"}`,
       `Path: ${payload.path}`,
       `UTM: ${payload.utmSource || "—"} / ${payload.utmMedium || "—"} / ${payload.utmCampaign || "—"}`,
       "",
@@ -124,6 +133,21 @@ export function InquiryForm({
           <input name="website" type="url" placeholder="https://" className="mt-1 h-11 w-full border border-line bg-bg px-3" />
         </label>
       </div>
+      {qualify ? (
+        <div className="grid gap-4 sm:grid-cols-2">
+          <label className="text-sm">Your role
+            <input name="role" className="mt-1 h-11 w-full border border-line bg-bg px-3" placeholder="Founder, operator" />
+          </label>
+          <label className="text-sm">Timing
+            <select name="timeline" defaultValue="" className="mt-1 h-11 w-full border border-line bg-bg px-3">
+              <option value="">Not stated</option>
+              <option value="this-month">This month</option>
+              <option value="this-quarter">This quarter</option>
+              <option value="researching">Researching only</option>
+            </select>
+          </label>
+        </div>
+      ) : null}
       <label className="text-sm">What do you need?
         <textarea name="message" rows={5} defaultValue={subject ? `Regarding ${subject}. ` : ""} className="mt-1 w-full border border-line bg-bg px-3 py-2" />
       </label>

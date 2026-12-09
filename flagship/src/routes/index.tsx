@@ -4,6 +4,7 @@ import { Generator } from "@/components/site/generator";
 import { InquiryForm } from "@/components/site/inquiry-form";
 import { Newsletter } from "@/components/site/newsletter";
 import { PRODUCTS, QUICK_FIX, SOFTWARE } from "@/data/catalog";
+import { LINES } from "@/data/ecosystem";
 import { formatMoney, useLocale } from "@/lib/i18n";
 import { pageHead, SITE } from "@/lib/site";
 
@@ -15,15 +16,6 @@ export const Route = createFileRoute("/")({
   ),
   component: Home,
 });
-
-const divisions = [
-  { href: "/tools", kicker: "01", title: "AI tools", text: "The live prompt and hook generator, plus a preset for each channel. It runs in the browser." },
-  { href: "/software", kicker: "02", title: "Business software", text: "Studio and operating-system products. Each one is labeled upcoming or pre-release until a build is accepted." },
-  { href: "/marketplace", kicker: "03", title: "Digital marketplace", text: "Books with verified Gumroad links, vault listings that are held, and four approved drafts that are not for sale yet." },
-  { href: "/services", kicker: "04", title: "Business services", text: "Start with a $397 website conversion quick fix. Other work is scoped by inquiry." },
-  { href: "/intelligence", kicker: "05", title: "Research and intelligence", text: "A shelf for future reports and playbooks. Nothing unverified is published as research." },
-  { href: "/register", kicker: "06", title: "Availability register", text: "Prices, purchase state, campaign links, and blockers in one place. No invented orders." },
-];
 
 function Home() {
   const { locale } = useLocale();
@@ -52,7 +44,7 @@ function Home() {
             </h1>
             <p className="mt-6 max-w-xl text-lg text-muted">{SITE.positioning}</p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-              <Link to="/services" className="inline-flex h-12 items-center justify-center rounded-md bg-primary px-5 text-sm font-medium text-ink">Explore our solutions</Link>
+              <Link to="/ecosystem" className="inline-flex h-12 items-center justify-center rounded-md bg-primary px-5 text-sm font-medium text-ink">Explore our solutions</Link>
               <Link to="/tools" className="inline-flex h-12 items-center justify-center rounded-md border border-line px-5 text-sm hover:bg-surface">Discover our AI tools</Link>
               <Link to="/services/website-quick-fix" className="inline-flex h-12 items-center justify-center rounded-md border border-line px-5 text-sm hover:bg-surface">Grow your business</Link>
             </div>
@@ -95,11 +87,11 @@ function Home() {
 
       <section className="mx-auto max-w-6xl px-5 py-16" aria-labelledby="divisions">
         <div className="flex flex-wrap items-end justify-between gap-4">
-          <h2 id="divisions" className="text-3xl sm:text-4xl">Six parts of the business</h2>
-          <p className="max-w-sm text-sm text-muted">Each division has its own page. Availability is stated on the page, not implied by the design.</p>
+          <h2 id="divisions" className="text-3xl sm:text-4xl">One ecosystem</h2>
+          <p className="max-w-sm text-sm text-muted">Purchase, pilot, and inquiry are labeled on each page. Nothing here is a customer count.</p>
         </div>
         <div className="mt-8 border-t border-line">
-          {divisions.map((d) => (
+          {LINES.map((d) => (
             <Link key={d.href} to={d.href} className="rail group grid gap-2 py-5 sm:grid-cols-[4rem_14rem_1fr_auto] sm:items-center sm:gap-6">
               <span className="font-body text-xs text-primary">{d.kicker}</span>
               <span className="text-2xl text-fg">{d.title}</span>

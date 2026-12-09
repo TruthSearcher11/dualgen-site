@@ -638,6 +638,27 @@ export const QUICK_FIX: ServiceOffer = {
 export const SERVICES: ServiceOffer[] = [
   QUICK_FIX,
   {
+    slug: "website-reconstruction",
+    name: "Website reconstruction",
+    summary: "A larger rebuild than the $397 Website Conversion Quick Fix. Scope and price are written before work starts. This page is not a quote.",
+    priceCents: null,
+    priced: false,
+    scope: [
+      "A written scope that says what is replaced and what stays.",
+      "Mobile pages and a path to inquiry included only if the scope says so.",
+      "One agreed review round unless the scope adds more.",
+    ],
+    notIncluded: [
+      "The $397 quick-fix price. That offer is a different, smaller job.",
+      "A start date before the scope and access are confirmed.",
+      "Guaranteed rankings, traffic, or revenue.",
+    ],
+    faqs: [
+      { q: "Is this the $397 quick fix?", a: "No. The quick fix is up to five agreed improvements on the site you have. Reconstruction is a separate conversation and has no approved price." },
+      { q: "Can I pay on this page?", a: "No. Stripe is not activated, and this service is not priced." },
+    ],
+  },
+  {
     slug: "website-development",
     name: "Website development",
     summary: "Mobile-friendly pages and a clear path from visit to inquiry. Scoped per project.",
@@ -772,6 +793,11 @@ export const CAMPAIGNS = [
   { id: "hook-vault", channel: "Direct", path: "/marketplace/viral-hook-and-prompt-vault", utm: { source: "direct", medium: "site", campaign: "hook-vault" } },
   { id: "local-trades", channel: "Direct", path: "/marketplace/local-trades-agency-in-a-box", utm: { source: "direct", medium: "site", campaign: "local-trades" } },
   { id: "prompt-bible", channel: "Direct", path: "/marketplace/prompt-bible", utm: { source: "direct", medium: "site", campaign: "prompt-bible" } },
+  { id: "os-pilot", channel: "Direct", path: "/os", utm: { source: "direct", medium: "site", campaign: "os-pilot" } },
+  { id: "studio-demo", channel: "Direct", path: "/studio", utm: { source: "direct", medium: "site", campaign: "studio-demo" } },
+  { id: "reconstruction", channel: "Direct", path: "/services/website-reconstruction", utm: { source: "direct", medium: "site", campaign: "website-reconstruction" } },
+  { id: "enterprise", channel: "Direct", path: "/enterprise", utm: { source: "direct", medium: "site", campaign: "enterprise-license" } },
+  { id: "vault", channel: "Direct", path: "/marketplace", utm: { source: "direct", medium: "site", campaign: "intelligence-vault" } },
 ] as const;
 
 export function campaignById(id: string) {
