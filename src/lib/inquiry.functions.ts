@@ -27,10 +27,44 @@ export const submitInquiry = createServerFn({ method: "POST" })
     if (!data.consent || Date.now() - data.startedAt < 800) {
       return { ok: false as const, code: "invalid" as const };
     }
-    return {
-      ok: false as const,
-      code: "not_configured" as const,
-      detail:
-        "No inquiry inbox, CRM, or database is configured. This request was not emailed, stored, or paid.",
-    };
+    const webhook = readInquiryWebhook();
+    if (!webhook) {
+      return {
+        ok: false as const,
+        code: "not_configured" as const,
+        detail:
+          "No inquiry inbox, CRM, or database is configured. This request was not emailed, stored, or paid.",
+      };
+    }
+    const { companyWebsite: _trap, ...safe } = data;
+    try {
+      const response = await fetch(webhook, {
+        method: "POST",
+        headers: { "content-type": "application/json", accept: "application/json" },
+        body: JSON.stringify({ source: "dualgenai-inquiry", ...safe }),
+      });
+      if (!response.ok) {
+        return {
+          ok: false as const,
+          code: "not_configured" as const,
+          detail:
+            "The inquiry channel did not accept the request. Nothing was confirmed as delivered.",
+        };
+      }
+      return { ok: true as const, code: "accepted" as const };
+    } catch {
+      return {
+        ok: false as const,
+        code: "not_configured" as const,
+        detail:
+          "The inquiry channel could not be reached. Nothing was confirmed as delivered.",
+      };
+    }
   });
+
+function readInquiryWebhook() {
+  const raw = typeof process !== "undefined" ? process.env.INQUIRY_WEBHOOK_URL : undefined;
+  const value = raw?.trim() ?? "";
+  if (!value.startsWith("https://")) return "";
+  return value;
+}

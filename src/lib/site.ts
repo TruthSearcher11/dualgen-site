@@ -11,7 +11,7 @@ export const SITE = {
   mailerLiteAction:
     "https://assets.mailerlite.com/jsonp/2811041/forms/204630322453678049/subscribe",
   repo: "https://github.com/TruthSearcher11/dualgen-site",
-  branch: "flagship-commercial-ecosystem",
+  branch: "cloudflare-commercial-v1",
 } as const;
 
 export const INTEGRATIONS = {
@@ -28,7 +28,7 @@ export const INTEGRATIONS = {
   inquiryInbox: {
     status: "unpublished" as const,
     label:
-      "The live privacy policy does not publish a public inbox. Commercial mail is not sent from this site until a founder-approved address is connected.",
+      "No inbox is published. If INQUIRY_WEBHOOK_URL is an https address on the host, the form posts there. Otherwise the server refuses delivery and nothing is stored.",
   },
   newsletter: {
     status: "mailerlite" as const,

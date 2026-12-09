@@ -171,8 +171,10 @@ export default defineConfig(({ command, isPreview }) => ({
       ? [
           nitro({
             // Grok preview publishes the Vercel preset. Railway sets RAILWAY_ENVIRONMENT
-            // and must get a Node server that listens on PORT. NITRO_PRESET overrides both.
+            // and must get a Node server. Cloudflare Pages sets CF_PAGES and must get
+            // the Pages worker (static files + _worker.js). NITRO_PRESET overrides all.
             preset: process.env.NITRO_PRESET?.trim()
+              || (process.env.CF_PAGES ? "cloudflare-pages" : "")
               || (process.env.RAILWAY_ENVIRONMENT || process.env.RAILWAY_PROJECT_ID ? "node" : "vercel"),
             // Auto-registers server/middleware/* (the PWA install page +
             // manifest + head-tag middleware). Nitro v3 defaults serverDir to

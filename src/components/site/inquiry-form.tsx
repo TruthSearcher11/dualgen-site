@@ -24,7 +24,7 @@ export function InquiryForm({
 }) {
   const send = useServerFn(submitInquiry);
   const [startedAt, setStartedAt] = useState(0);
-  const [status, setStatus] = useState<"idle" | "working" | "held" | "spam" | "invalid">("idle");
+  const [status, setStatus] = useState<"idle" | "working" | "held" | "accepted" | "spam" | "invalid">("idle");
   const [detail, setDetail] = useState("");
   const [draft, setDraft] = useState("");
   const [errors, setErrors] = useState<string[]>([]);
@@ -93,7 +93,10 @@ export function InquiryForm({
     setDraft(text);
     try {
       const result = await send({ data: payload });
-      if (result.code === "spam") setStatus("spam");
+      if (result.ok && result.code === "accepted") {
+        setStatus("accepted");
+        setDetail("The inquiry channel accepted this request.");
+      } else if (result.code === "spam") setStatus("spam");
       else if (result.code === "not_configured") {
         setStatus("held");
         setDetail(result.detail);
@@ -107,7 +110,7 @@ export function InquiryForm({
   return (
     <form onSubmit={onSubmit} className="grid gap-4 border border-line bg-surface p-5" noValidate>
       <p className="text-sm text-muted">
-        This form checks the fields, then asks the server to accept the request. Delivery is not connected, so a successful send is not shown.
+        This form checks the fields, then asks the server to accept the request. If no inquiry channel is configured, nothing is delivered and the note stays on this page.
       </p>
       {!compact ? (
         <label className="text-sm">
@@ -163,6 +166,9 @@ export function InquiryForm({
         {status === "working" ? "Checking…" : "Submit request"}
       </button>
       {errors.length ? <ul className="text-sm text-primary" role="alert">{errors.map((err) => <li key={err}>{err}</li>)}</ul> : null}
+      {status === "accepted" ? (
+        <p role="status" className="border border-line bg-bg p-4 text-sm text-fg">Request received. This is not a payment receipt and it does not start the work.</p>
+      ) : null}
       {status === "spam" ? <p role="status" className="text-sm text-muted">This looked like an automated submission. It was not sent.</p> : null}
       {status === "held" ? (
         <div role="status" className="border border-line bg-bg p-4 text-sm">
