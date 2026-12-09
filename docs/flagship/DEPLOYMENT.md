@@ -8,9 +8,11 @@ The flagship is a TanStack Start application in the Grok preview workspace. It i
 
 ## Branch
 
-Development branch name: `flagship-commercial-ecosystem`.
+Release candidate: `commercial-release-v1`.
 
-Do not enable GitHub Pages on that branch. Do not push it to `main`.
+It contains the runnable application from `unified-storefront-v1` and the commercial static pages from `flagship-commercial-ecosystem` (`static-commercial/`). Railway instructions are in `RAILWAY.md`.
+
+Do not enable GitHub Pages on this branch. Do not push it to `main`. Do not point dualgenai.com at it.
 
 ## Do not
 

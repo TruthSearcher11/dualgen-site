@@ -170,7 +170,10 @@ export default defineConfig(({ command, isPreview }) => ({
     ...(command === "build" || isPreview
       ? [
           nitro({
-            preset: "vercel",
+            // Grok preview publishes the Vercel preset. Railway sets RAILWAY_ENVIRONMENT
+            // and must get a Node server that listens on PORT. NITRO_PRESET overrides both.
+            preset: process.env.NITRO_PRESET?.trim()
+              || (process.env.RAILWAY_ENVIRONMENT || process.env.RAILWAY_PROJECT_ID ? "node" : "vercel"),
             // Auto-registers server/middleware/* (the PWA install page +
             // manifest + head-tag middleware). Nitro v3 defaults serverDir to
             // false, so removing this silently unwires /?install=1 on deploys.
