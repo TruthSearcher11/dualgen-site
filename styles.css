@@ -370,6 +370,13 @@ h3 {
   font: inherit;
 }
 
+@media (max-width: 360px) {
+  .signup input[type="email"] {
+    min-width: 0;
+    max-width: 100%;
+  }
+}
+
 .signup input[type="email"]:focus {
   border-color: var(--teal);
   outline: 2px solid color-mix(in srgb, var(--teal) 35%, transparent);
@@ -1234,3 +1241,12 @@ input::placeholder,textarea::placeholder{color:#9ba99b;opacity:1}select option{b
 :focus-visible{outline:2px solid var(--teal);outline-offset:4px}
 #intelligence-vault{scroll-margin-top:1rem}#intelligence-vault article:hover{border-color:var(--teal)!important}#intelligence-vault article a:hover{background:var(--teal-deep)!important}
 @media(max-width:519px){.nav{gap:.55rem .85rem}.nav a{font-size:.88rem}.hero{padding-top:2rem}.gen-actions .btn{flex:1 1 auto}.header-cta{font-size:.85rem}.brand{font-size:1.22rem}}
+/* Offer bar: static link to the live Prompt Bible listing (no script, no tracking) */
+.offer-bar { position: sticky; bottom: 0.5rem; z-index: 5; display: flex; align-items: center; gap: 0.75rem; margin-top: 1rem; padding: 0.65rem 0.9rem; border: 1px solid var(--line); border-radius: 16px; background: var(--cream); }
+.offer-bar-text { margin: 0; font-size: 0.95rem; line-height: 1.45; }
+.offer-bar-price { font-weight: 700; white-space: nowrap; }
+.offer-bar-btn { min-height: 2.75rem; padding-inline: 1.1rem; font-size: 0.95rem; white-space: nowrap; }
+.offer-bar-btn:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
+@media (max-width: 519px) { .offer-bar { bottom: 0; gap: 0.5rem; margin-top: 0.5rem; padding: 0.3rem 0.5rem 0.3rem 0.75rem; border-radius: 12px; } .offer-bar-desc { display: none; } .offer-bar-btn { flex: 0 0 auto; padding-inline: 0.9rem; } #gen-results:has(+ aside.offer-bar) { scroll-margin-top: -4rem; } }
+
+@media (max-width: 359px) { #gen-results:has(+ aside.offer-bar) { scroll-margin-top: -3.75rem; } }
