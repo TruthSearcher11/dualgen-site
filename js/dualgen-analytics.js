@@ -1,4 +1,4 @@
-/* DualGenAI: pageviews only; exact trusted campaign tags, no prompt input or arbitrary query data. */
+/* DualGenAI: pageviews plus one allowlisted event, prompt_bible_click (real clicks on the exact Prompt Bible URL); exact trusted campaign tags, no prompt input or arbitrary query data. */
 (function () {
   "use strict";
   const WEBSITE = "cc942ee4-0af2-47da-b8da-b91fe66e418a";
@@ -28,9 +28,22 @@
       return url.origin;
     } catch { return ""; }
   }
+  const BIBLE = "https://ptotten.gumroad.com/l/mbntbq";
+  const CLICK_EVENT = "prompt_bible_click";
+  const CLICK_PAGES = new Set(["/blog-prompt-generator.html","/cold-email-prompt-generator.html","/email-subject-line-generator.html","/youtube-hook-generator.html"]);
+  let armed = null;
   let sent = false;
   window.dualgenAnalyticsBeforeSend = function (type, payload) {
     // Umami's pageview uses type=event, no event name. Other events/identity/errors are dropped.
+    if (type === "event" && payload && payload.name === CLICK_EVENT && armed &&
+        payload.website === WEBSITE && !payload.id) {
+      const d = armed; armed = null;
+      return {
+        website: WEBSITE, hostname: startURL.hostname, url: canonicalPage,
+        referrer: "", title: "DualGenAI " + startURL.pathname,
+        name: CLICK_EVENT, data: { page: d.page, placement: d.placement }
+      };
+    }
     if (sent || type !== "event" || !payload || payload.name || payload.data ||
         payload.id || payload.website !== WEBSITE) return false;
     sent = true;
@@ -60,7 +73,18 @@
   tracker.setAttribute("data-do-not-track", "true");
   tracker.setAttribute("data-fetch-credentials", "omit");
   tracker.addEventListener("load", function () {
-    if (window.umami && typeof window.umami.track === "function") window.umami.track();
+    if (window.umami && typeof window.umami.track === "function") {
+      window.umami.track();
+      // One event per real (trusted) click on an anchor whose href is exactly the Prompt Bible URL.
+      if (CLICK_PAGES.has(location.pathname)) document.addEventListener("click", function (e) {
+        if (!e.isTrusted || e.button !== 0) return;
+        const a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+        if (!a || a.href !== BIBLE) return;
+        armed = { page: location.pathname, placement: a.closest(".offer-bar") ? "offer_bar" : "page" };
+        try { window.umami.track(CLICK_EVENT); } catch (err) {}
+        armed = null;
+      }, true);
+    }
   }, { once: true });
   document.head.appendChild(tracker);
 })();
