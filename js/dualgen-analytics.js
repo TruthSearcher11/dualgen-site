@@ -10,6 +10,8 @@
       !PUBLIC_PATHS.has(location.pathname) || navigator.doNotTrack === "1" ||
       navigator.doNotTrack === "yes" || window.doNotTrack === "1" ||
       window.doNotTrack === "yes" || window.dualgenAnalyticsLoaded) return;
+  // QA opt-out: on a test browser run localStorage.setItem("dualgen_qa","1") once; nothing is sent from it.
+  try { if (localStorage.getItem("dualgen_qa") === "1") return; } catch (e) {}
   window.dualgenAnalyticsLoaded = true;
   const startURL = new URL(location.href);
   const startReferrer = document.referrer;
