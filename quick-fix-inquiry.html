@@ -22,6 +22,7 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="stylesheet" href="styles.css">
+  <style>#qf-form input,#qf-form textarea{width:100%;max-width:100%;min-height:48px;padding:10px 12px;font:inherit;font-size:1rem;border-radius:8px}</style>
 </head>
 <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -52,13 +53,15 @@
     <section>
       <div class="wrap">
         <form id="qf-form" class="gen-card" novalidate>
-          <p><label for="qf-name">Your name</label><br><input id="qf-name" name="name" type="text" required autocomplete="name"></p>
-          <p><label for="qf-email">Your email</label><br><input id="qf-email" name="email" type="email" required autocomplete="email"></p>
-          <p><label for="qf-biz">Business name and website address</label><br><input id="qf-biz" name="biz" type="text" required></p>
-          <p><label for="qf-msg">What would you like fixed?</label><br><textarea id="qf-msg" name="msg" rows="5" required></textarea></p>
+          <p><label for="qf-biz">Your website address</label><br><input id="qf-biz" name="biz" type="text" inputmode="url" autocomplete="url" autocapitalize="none" required aria-describedby="qf-err"></p>
+          <p><label for="qf-msg">What bothers you about it? (optional)</label><br><textarea id="qf-msg" name="msg" rows="3"></textarea></p>
           <p id="qf-err" role="alert" class="fineprint" hidden></p>
           <p><button class="btn" type="submit">Open my email to send</button></p>
           <p class="fineprint">This opens your own email app with the message filled in. You press send, so we only receive what you send. If nothing opens, email <a id="qf-direct" href="mailto:ptotten7@gmail.com">ptotten7@gmail.com</a> with the same details.</p>
+          <div id="qf-copy" hidden>
+            <p><label for="qf-text">Did no email open? Copy this message and send it to ptotten7@gmail.com from any email account.</label><br><textarea id="qf-text" rows="6" readonly></textarea></p>
+            <p><button class="btn" type="button" id="qf-copy-btn">Copy message</button> <span id="qf-copied" role="status"></span></p>
+          </div>
         </form>
       </div>
     </section>
@@ -68,12 +71,19 @@
       var f=document.getElementById("qf-form"), err=document.getElementById("qf-err");
       f.addEventListener("submit",function(e){
         e.preventDefault();
-        var v=function(n){return (f.elements[n].value||"").trim();};
-        var ok=v("name")&&v("biz")&&v("msg")&&/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v("email"));
-        if(!ok){err.hidden=false;err.textContent="Please fill in every field with a valid email.";return;}
-        err.hidden=true;
-        var body="Name: "+v("name")+"\nEmail: "+v("email")+"\nBusiness / site: "+v("biz")+"\n\n"+v("msg");
-        window.location.href="mailto:"+TO+"?subject="+encodeURIComponent("Website Quick Fix inquiry")+"&body="+encodeURIComponent(body);
+        var v=function(n){return (f.elements[n].value||"").trim();}, biz=f.elements.biz;
+        if(!v("biz")){err.hidden=false;err.textContent="Please enter your website address.";biz.setAttribute("aria-invalid","true");biz.focus();return;}
+        err.hidden=true;biz.removeAttribute("aria-invalid");
+        var body="My website: "+v("biz")+(v("msg")?"\n\n"+v("msg"):"")+"\n\nPlease reply with what you would change first.";
+        document.getElementById("qf-text").value=body;
+        document.getElementById("qf-copied").textContent="";
+        document.getElementById("qf-copy").hidden=false;
+        window.location.href="mailto:"+TO+"?subject="+encodeURIComponent("Website Quick Fix inquiry")+"&body="+encodeURIComponent(body.replace(/\n/g,"\r\n"));
+      });
+      document.getElementById("qf-copy-btn").addEventListener("click",function(){
+        var t=document.getElementById("qf-text"), s=document.getElementById("qf-copied");
+        var hand=function(){t.focus();t.select();s.textContent="Selected. Use your device's Copy command.";};
+        if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t.value).then(function(){s.textContent="Copied.";},hand);else hand();
       });
     })();
     </script>
