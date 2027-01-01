@@ -5,6 +5,9 @@
 - [Hook and prompt generator](https://dualgenai.com/): main tool
 - [AI prompt generator](https://dualgenai.com/generator/): dedicated generator page
 - [AI books](https://dualgenai.com/books/): AI books by Patrick Totten — prompt libraries, business playbooks, and guides to using AI
+- [The Prompt Bible](https://dualgenai.com/prompt-bible/): what is inside the 400-prompt library (40 categories, six worked examples, PDF/EPUB/TXT/JSON files, $19.99 once, AI accounts not included)
+- [Intelligence Vault](https://dualgenai.com/vault/): what can be bought today (free 25-prompt Starter Kit, The Prompt Bible); larger paid collections are in preparation and not on sale
+- [Business services](https://dualgenai.com/services/): $397 Website Conversion Quick Fix (request by email, no card checkout) and inquiry-only larger implementation work
 - [TikTok hook generator](https://dualgenai.com/tiktok-hook-generator.html)
 - [YouTube hook generator](https://dualgenai.com/youtube-hook-generator.html)
 - [Instagram Reel hooks](https://dualgenai.com/instagram-reel-hooks.html)
