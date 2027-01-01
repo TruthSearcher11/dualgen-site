@@ -1250,3 +1250,10 @@ input::placeholder,textarea::placeholder{color:#9ba99b;opacity:1}select option{b
 @media (max-width: 519px) { .offer-bar { bottom: 0; gap: 0.5rem; margin-top: 0.5rem; padding: 0.3rem 0.5rem 0.3rem 0.75rem; border-radius: 12px; } .offer-bar-desc { display: none; } .offer-bar-btn { flex: 0 0 auto; padding-inline: 0.9rem; } #gen-results:has(+ aside.offer-bar) { scroll-margin-top: -4rem; } }
 
 @media (max-width: 359px) { #gen-results:has(+ aside.offer-bar) { scroll-margin-top: -3.75rem; } }
+.next-step { margin-top: 1.5rem; padding: 1rem 1.1rem; border: 1px solid var(--line); border-radius: 16px; background: var(--cream); }
+.next-step h2 { margin: 0 0 0.5rem; font-size: 1.15rem; }
+.next-step p { margin: 0 0 0.6rem; }
+.next-step-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.9rem; }
+.next-step-list li { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.75rem; }
+.next-step-list .btn { min-height: 2.75rem; }
+@media (max-width: 519px) { .next-step-list .btn { flex: 1 1 100%; text-align: center; } }
