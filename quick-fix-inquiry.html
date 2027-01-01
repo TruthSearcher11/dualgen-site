@@ -56,9 +56,9 @@
           <p><label for="qf-email">Your email</label><br><input id="qf-email" name="email" type="email" required autocomplete="email"></p>
           <p><label for="qf-biz">Business name and website address</label><br><input id="qf-biz" name="biz" type="text" required></p>
           <p><label for="qf-msg">What would you like fixed?</label><br><textarea id="qf-msg" name="msg" rows="5" required></textarea></p>
-          <p id="qf-err" role="alert" class="fineprint" hidden></p>
+          <p id="qf-err" role="alert" class="fineprint" tabindex="-1" hidden></p>
           <p><button class="btn" type="submit">Open my email to send</button></p>
-          <p class="fineprint">This opens your own email app with the message filled in. You press send, so we only receive what you send. If nothing opens, email <a id="qf-direct" href="mailto:ptotten7@gmail.com">ptotten7@gmail.com</a> with the same details.</p>
+          <p class="fineprint">This opens your own email app with the message filled in. You press send, so we only receive what you send. Nothing you type here is stored or sent by this page; see the <a href="privacy.html">privacy policy</a>. No price, start date or result is promised by this page. If nothing opens, email <a id="qf-direct" href="mailto:ptotten7@gmail.com">ptotten7@gmail.com</a> with the same details.</p>
         </form>
       </div>
     </section>
@@ -70,7 +70,7 @@
         e.preventDefault();
         var v=function(n){return (f.elements[n].value||"").trim();};
         var ok=v("name")&&v("biz")&&v("msg")&&/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v("email"));
-        if(!ok){err.hidden=false;err.textContent="Please fill in every field with a valid email.";return;}
+        if(!ok){err.hidden=false;err.textContent="Please fill in every field with a valid email.";err.focus();return;}
         err.hidden=true;
         var body="Name: "+v("name")+"\nEmail: "+v("email")+"\nBusiness / site: "+v("biz")+"\n\n"+v("msg");
         window.location.href="mailto:"+TO+"?subject="+encodeURIComponent("Website Quick Fix inquiry")+"&body="+encodeURIComponent(body);
